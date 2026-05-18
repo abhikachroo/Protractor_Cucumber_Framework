@@ -1,14 +1,26 @@
 {
   "compilerOptions": {
-    "target": "es6",
+    "target": "ES2022",
     "module": "commonjs",
     "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@pages/*": ["src/pages/*"],
+      "@modules/*": ["src/modules/*"],
+      "@utils/*": ["src/utils/*"],
+      "@config/*": ["src/config/*"],
+      "@fixtures": ["src/fixtures/index.ts"],
+      "@testdata/*": ["src/testdata/*"],
+      "@api/*": ["src/api/*"]
+    },
     "inlineSourceMap": true,
     "declaration": false,
-    "noImplicitAny": false,
     "outDir": "JSfiles"
-},
-  "exclude": [
-    "node_modules"
-      ]
+  },
+  "include": ["src/**/*", "playwright.config.ts"],
+  "exclude": ["node_modules"]
 }
